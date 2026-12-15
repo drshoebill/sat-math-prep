@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAT math prep</title>
+<meta name="claude:search" content="An SAT math prep website with four pages: a home page, a 50-question Digital SAT-style math diagnostic with a question navigator and timer, a practice page that builds a personal study plan from the diagnostic and teaches each skill with a lesson, a step-by-step worked example and common traps, then serves unlimited practice questions until a 0-100 mastery score reaches 100 (like adaptive skill practice), and a progress page that tracks scores, mastery scores and activity. Clean study-tool look with a cobalt header.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#111,#e9ecf5);--mut:light-dark(#555b6e,#9aa2b8);--co:light-dark(#1240e0,#6b8aff);--pale:light-dark(#eef2ff,#141b33);--line:light-dark(#d5dbef,#26304f);--ok:light-dark(#127a3c,#4cc27a);--bad:light-dark(#c62828,#ff6b6b);--mid:light-dark(#a86b00,#f0b429)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:var(--co)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:6px;border:2px solid var(--co);background:transparent;color:var(--co);cursor:pointer}
+button.pri,a.pri{background:var(--co);color:#fff}
+a.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;border:2px solid var(--co);font-weight:600;text-decoration:none}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--co);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll(".stack td:not([data-l])")){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest("table").rows[0].cells[i]?.textContent||""}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<style>
+.top{background:#1240e0;color:#fff;position:sticky;top:0;z-index:10}
+.top .wrap{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;min-height:60px;padding-block:6px}
+.brand{font:700 21px "Space Grotesk",sans-serif;color:#fff;text-decoration:none;margin-right:auto}
+.nav{display:flex;gap:4px;overflow-x:auto}
+.nav a{color:#fff;text-decoration:none;font-weight:600;padding:10px 12px;border-radius:6px;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+.nav a[aria-current=page]{background:#fff;color:#1240e0}
+</style>
+<header class="top"><div class="wrap">
+<a class="brand" href="#home">SAT math prep</a>
+<nav class="nav" aria-label="Main"><a href="#home" data-r="home">Home</a><a href="#diagnostic" data-r="diagnostic">Diagnostic</a><a href="#practice" data-r="practice">Practice</a><a href="#progress" data-r="progress">Progress</a></nav>
+</div></header>
+
+<style>
+.hero{background:var(--pale);border-radius:12px;padding:40px clamp(18px,4vw,40px);margin-top:20px}
+.hero h1{font-size:clamp(34px,6vw,52px);max-width:16ch}
+.hero p.lead{font-size:18px;max-width:60ch;margin:14px 0 22px;color:var(--mut)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin:30px 0}
+.step{border:1px solid var(--line);border-radius:10px;padding:20px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
+.step .n{font:700 15px "Space Grotesk",sans-serif;color:#fff;background:var(--co);width:30px;height:30px;border-radius:50%;display:grid;place-items:center}
+.step h3{font-size:22px}
+.step p{margin:0;color:var(--mut);font-size:15px;flex:1}
+.step .st{font-size:14px;font-weight:600}
+.banner{background:light-dark(#fff4d6,#2b2410);border:1px solid var(--mid);border-radius:8px;padding:10px 14px;margin:16px 0;font-size:15px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.domgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:12px 0 40px}
+.domgrid div{border-top:4px solid var(--co);background:var(--pale);padding:14px;border-radius:0 0 8px 8px;font-size:15px}
+.domgrid b{display:block;font:600 17px "Space Grotesk",sans-serif}
+h2.sec{font-size:28px;margin:34px 0 6px}
+p.sub{color:var(--mut);margin:0 0 14px}
+</style>
+
+<style>
+.dg{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;padding:22px 0 40px;align-items:start}
+@media(max-width:860px){.dg{grid-template-columns:minmax(0,1fr)}}
+.dhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.dhead h2{font-size:24px}
+.clock{font:600 16px "Space Grotesk",sans-serif;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:10px;padding:20px;background:var(--bg)}
+.qh{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px;font-size:14px;color:var(--mut)}
+.qh b{font:700 20px "Space Grotesk",sans-serif;color:var(--ink);background:var(--ink);color:var(--bg);padding:2px 10px;border-radius:4px}
+.flag{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.flag input{width:20px;height:20px;accent-color:var(--mid)}
+.qt{font-size:17px;margin:0 0 14px}
+.sys{display:block;margin:8px 0 8px 18px;line-height:1.7}
+.ch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ch.long{grid-template-columns:minmax(0,1fr)}
+.ch label{display:block;cursor:pointer}
+.ch input{position:absolute;opacity:0}
+.ch span{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--pale)}
+.ch span em{font-style:normal;font-weight:700;font-family:"Space Grotesk",sans-serif;color:var(--co);flex:none;width:1.2em}
+.ch input:checked+span{border:2px solid var(--co);background:light-dark(#dfe6ff,#1d2a5c)}
+.ch input:focus-visible+span{outline:3px solid var(--co);outline-offset:2px}
+.ch .right span{border:2px solid var(--ok)}.ch .wrong span{border:2px solid var(--bad)}
+.spr{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.spr label{font-size:14px;color:var(--mut)}
+.spr input{font:600 18px "Space Grotesk",sans-serif;width:9em;min-height:44px;padding:6px 12px;border:2px solid var(--line);border-radius:6px;background:var(--pale);color:var(--ink)}
+.spr input:focus{border-color:var(--co)}
+.fig{margin:4px 0 14px}.fig svg{width:100%;max-width:440px;height:auto;display:block}
+.fig text{fill:var(--ink);font:12px Inter,sans-serif}.fig .g{stroke:var(--line)}.fig .ax{stroke:var(--mut)}.fig .lf{stroke:var(--bad);stroke-width:2}.fig circle{fill:var(--co)}
+.tb{border-collapse:collapse;margin:4px 0 14px;font-size:15px}
+.tb th,.tb td{border:1px solid var(--line);padding:6px 12px;text-align:center}.tb th{background:var(--pale);font-weight:600}
+.dnav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.side{position:sticky;top:76px}
+.side h3{font-size:17px;margin-bottom:10px}
+.ng{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+@media(max-width:860px){.side{position:static}.ng{grid-template-columns:repeat(10,minmax(0,1fr))}}
+.ng button{min-height:36px;padding:0;font:600 13px "Space Grotesk",sans-serif;border:1px solid var(--line);color:var(--ink);border-radius:4px;position:relative}
+.ng button.a{background:var(--co);color:#fff;border-color:var(--co)}
+.ng button.cur{outline:3px solid var(--ink);outline-offset:1px}
+.ng button.f::after{content:"";position:absolute;top:2px;right:2px;width:7px;height:7px;border-radius:50%;background:var(--mid)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut);margin:10px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.confirm{margin-top:14px;border:2px solid var(--co);border-radius:8px;padding:14px;background:var(--pale)}
+.confirm p{margin:0 0 10px}
+.ref{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:4px 16px;font-size:14px;padding:4px 0 12px}
+details.rs{border:1px solid var(--line);border-radius:8px;padding:0 14px;margin-top:14px}
+details.rs summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--co)}
+</style>
+
+<style>
+.res{padding:26px 0 44px}
+.res h1{font-size:clamp(28px,5vw,42px)}
+.note{font-size:13px;color:var(--mut);margin:6px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin:20px 0}
+.kpi{background:var(--pale);border-radius:8px;padding:16px}
+.kpi small{color:var(--mut);font-size:13px}
+.kpi b{display:block;font:700 36px/1.1 "Space Grotesk",sans-serif;margin-top:4px}
+.kpi span{font-size:14px;color:var(--mut)}
+h3.h{font-size:21px;margin:28px 0 12px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;margin:7px 0;font-size:15px}
+.row .tr{height:20px;background:var(--pale);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.row .tr i{display:block;height:100%}
+.row b{text-align:end;font-family:"Space Grotesk",sans-serif}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr) 4em}.row .tr{grid-column:1/-1;order:3}}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.box{background:var(--pale);border-radius:8px;padding:16px}
+.box h4{margin:0 0 8px;font-size:17px}
+.box ul{margin:0;padding-left:20px}.box li{margin:4px 0}
+table.sk{width:100%;border-collapse:collapse;font-size:15px}
+table.sk th,table.sk td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.sk th{font-size:13px;color:var(--mut);font-weight:600}
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.c-need{background:light-dark(#fde2e2,#3a1515);color:var(--bad)}.c-rev{background:light-dark(#fff1cc,#33280c);color:var(--mid)}
+.c-str{background:light-dark(#dff3e6,#0f2a1a);color:var(--ok)}.c-mas{background:var(--ok);color:#fff}.c-ns{background:var(--pale);color:var(--mut)}
+.miss{border:1px solid var(--line);border-left:5px solid var(--bad);border-radius:8px;padding:14px 16px;margin:10px 0}
+.miss .meta{font-size:13px;color:var(--mut);margin-bottom:6px}
+.miss .qt{font-size:16px;margin-bottom:8px}
+.miss p{margin:6px 0 0;font-size:15px}
+.qmap{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
+.qmap span{display:flex;align-items:center;justify-content:center;min-height:36px;border-radius:5px;color:#fff;font:600 14px "Space Grotesk",sans-serif}
+@media(max-width:560px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8em!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+</style>
+
+<style>
+.plan{padding:26px 0 44px}
+.plan h1{font-size:clamp(28px,5vw,42px)}
+.next{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;background:#1240e0;color:#fff;border-radius:10px;padding:22px;margin:20px 0}
+.next small{opacity:.85}
+.next h2{font-size:28px;margin:4px 0}
+.next p{margin:0;opacity:.9}
+.next a{background:#fff;color:#1240e0;border-color:#fff}
+@media(max-width:600px){.next{grid-template-columns:minmax(0,1fr)}}
+.grp h3{font-size:19px;margin:26px 0 10px;display:flex;gap:10px;align-items:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.sc{display:block;border:1px solid var(--line);border-radius:8px;padding:14px 16px;text-decoration:none;color:var(--ink);background:var(--bg)}
+.sc:hover{border-color:var(--co)}
+.sc h4{font-size:17px;margin-bottom:4px}
+.sc .m{font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 12px}
+.sc .bar{height:6px;background:var(--pale);border-radius:3px;margin-top:10px;overflow:hidden}.sc .bar i{display:block;height:100%}
+</style>
+
+<style>
+.les{padding:22px 0 50px;max-width:820px}
+.crumb{font-size:14px;margin-bottom:10px}
+.les h1{font-size:clamp(28px,5vw,40px)}
+.les .dom{color:var(--mut);margin:6px 0 0}
+.you{background:var(--pale);border-left:5px solid var(--co);border-radius:0 8px 8px 0;padding:14px 16px;margin:18px 0}
+.you h4{font-size:16px;margin-bottom:6px}
+.you ul{margin:0;padding-left:20px;font-size:15px}
+.les section{margin-top:30px}
+.les section>h2{font-size:24px;margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--co)}
+.les .keys{padding-left:20px}.les .keys li{margin:6px 0}
+.ex{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ex .p{background:var(--pale);padding:14px 16px;font-weight:600}
+.ex ol{margin:0;padding:12px 16px 4px 40px}
+.ex li{margin:0 0 10px}
+.ex .answ{padding:0 16px 14px;font-weight:600;color:var(--ok)}
+.ex .ctl{display:flex;gap:10px;flex-wrap:wrap;padding:0 16px 16px}
+.traps li{margin:6px 0}
+.pq{border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0}
+.pq .n{font:700 15px "Space Grotesk",sans-serif;color:var(--co);margin-bottom:6px}
+.pq .row2{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.fb{margin-top:10px;padding:10px 12px;border-radius:6px;background:var(--pale);font-size:15px}
+.fb strong.ok{color:var(--ok)}.fb strong.bad{color:var(--bad)}
+.mast{border:2px solid var(--co);border-radius:10px;padding:16px;margin:6px 0 14px}
+.mtop{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;align-items:flex-end}
+.msv small{display:block;color:var(--mut);font-size:13px}
+.msv b{font:700 52px/1 "Space Grotesk",sans-serif;color:var(--co)}
+.msv em{font-style:normal;font-weight:700;margin-left:10px;font-size:20px}.msv em.up{color:var(--ok)}.msv em.dn{color:var(--bad)}
+.cz-l{margin-left:10px;font-size:13px;font-weight:600;color:var(--mid);background:light-dark(#fff1cc,#33280c);padding:3px 9px;border-radius:99px}
+.mst{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mut)}.mst b{color:var(--ink);font:600 19px "Space Grotesk",sans-serif;margin-right:4px}
+.mbar{position:relative;height:14px;background:var(--pale);border-radius:7px;margin-top:14px;overflow:hidden}
+.mbar i{position:relative;display:block;height:100%;background:var(--co);border-radius:7px;transition:width .4s}
+.mbar .cz{position:absolute;left:90%;top:0;bottom:0;right:0;background:repeating-linear-gradient(45deg,transparent 0 4px,light-dark(#f3d27a,#5c4a14) 4px 8px)}
+.mlab{position:relative;height:16px;font-size:12px;color:var(--mut);margin-top:4px}
+.mlab span{position:absolute}.mlab span:nth-child(1){left:0}.mlab span:nth-child(2){left:90%;transform:translateX(-50%)}.mlab span:nth-child(3){right:0}
+.won{border-radius:10px;padding:22px;background:var(--ok);color:#fff}.won h3{font-size:28px}.won p{margin:8px 0 16px}
+.won a.btn.pri{background:#fff;color:#127a3c;border-color:#fff}.won button{color:#fff;border-color:#fff}
+.mini{display:inline-block;width:56px;height:8px;background:var(--pale);border-radius:4px;overflow:hidden;vertical-align:middle;margin-right:8px}.mini i{display:block;height:100%}
+.hint{color:var(--bad);font-size:14px}
+.fb .why{color:var(--mut);margin:6px 0 0}.fb.okb{background:light-dark(#e3f4e9,#0f2a1a)}
+.sum{border:2px solid var(--co);border-radius:10px;padding:16px;margin-top:16px;background:var(--pale)}
+.sum h3{font-size:20px;margin-bottom:6px}
+.sum p{margin:0 0 12px}
+</style>
+
+<style>
+.prog{padding:26px 0 50px}
+.prog h1{font-size:clamp(28px,5vw,42px)}
+.hist .row{grid-template-columns:minmax(0,8em) minmax(0,1fr) 6em}
+.log{list-style:none;padding:0;margin:0;font-size:15px}
+.log li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;gap:12px}
+.log time{color:var(--mut);font-size:13px;min-width:6.5em}
+textarea{width:100%;min-height:90px;font:14px/1.4 ui-monospace,monospace;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--pale);color:var(--ink)}
+.empty{background:var(--pale);border-radius:10px;padding:26px;margin:20px 0}
+.empty h2{font-size:24px;margin-bottom:8px}
+.empty p{margin:0 0 14px;color:var(--mut)}
+footer{border-top:1px solid var(--line);padding:18px 0 30px;color:var(--mut);font-size:13px}
+</style>
+
+<main id="view" class="wrap" tabindex="-1"><p style="padding:40px 0">Loading…</p></main>
+<footer><div class="wrap">Practice material in the style of the Digital SAT. Score ranges are rough estimates from this diagnostic, not official scores. Progress is saved in this browser.</div></footer>
+
+<script src="questions.js"></script>
+<script src="lessons.js"></script>
+<script src="gen.js"></script>
+<script>
+{
+const DIAG=window.DIAG,SK=window.SKILLS,DOM=window.DOMAINS;
+const SKM=Object.fromEntries(SK.map(s=>[s.id,s]));
+const L="ABCD",LV=["Easy","Medium","Hard"],DAY=864e5;
+const V=document.getElementById("view");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=s=>{s=String(s).trim().replace(/−/g,"-");if(!/^-?(\d+\.?\d*|\.\d+)(\/-?\d+\.?\d*)?$/.test(s))return NaN;const p=s.split("/");return p.length>1?+p[0]/+p[1]:+p[0]};
+const fmt=v=>String(v).replace("-","−");
+const dstr=t=>new Date(t).toLocaleDateString(undefined,{month:"short",day:"numeric"});
+const col=p=>p>=.8?"var(--ok)":p>=.6?"var(--mid)":"var(--bad)";
+
+/* ---------- state ---------- */
+const KEY="satprep.v1";
+const blank=()=>({attempts:[],draft:null,prac:{},log:[],sample:false});
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
+for(const k of ["attempts","log"])if(!Array.isArray(S[k]))S[k]=[];if(!S.prac)S.prac={};
+for(const k in S.prac){const p=S.prac[k];if(p&&p.sets){const n=p.sets.reduce((a,x)=>a+x.t,0),c=p.sets.reduce((a,x)=>a+x.c,0),ms=p.sets.some(x=>x.c===x.t);S.prac[k]={score:ms?100:0,n,c,streak:0,mastered:ms,time:0}}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const logIt=t=>{S.log.unshift({d:Date.now(),t});S.log=S.log.slice(0,40);save()};
+
+/* ---------- grading ---------- */
+function check(q,pick){
+ if(pick===undefined||pick===null||pick==="")return{ok:false,blank:true,err:"Left blank"};
+ if(q.t==="spr"){const v=num(pick);if(isNaN(v))return{ok:false,err:"Answer couldn't be read as a number"};
+  const ok=Math.abs(v-q.a)<5e-4;if(ok)return{ok};
+  const k=Object.keys(q.w||{}).find(k=>Math.abs(num(k)-v)<.006);return{ok,err:k?q.w[k]:"Computation or setup slip"}}
+ const ok=pick===q.a;return{ok,err:ok?"":(q.w&&q.w[pick])||"Computation or setup slip"};
+}
+function report(at){
+ const r=DIAG.map((q,i)=>({q,i,pick:at.ans[q.id],...check(q,at.ans[q.id])}));
+ const tot=r.filter(x=>x.ok).length;
+ const sk={};SK.forEach(s=>sk[s.id]=[0,0]);r.forEach(x=>{sk[x.q.k][1]++;if(x.ok)sk[x.q.k][0]++});
+ const dom=Object.keys(DOM).map(d=>{const s=r.filter(x=>SKM[x.q.k].d===d);const c=s.filter(x=>x.ok).length;return{d,n:DOM[d],c,t:s.length,p:c/s.length}});
+ const lv=LV.map(v=>{const s=r.filter(x=>x.q.l===v);return{v,c:s.filter(x=>x.ok).length,t:s.length}});
+ const est=Math.round((200+600*tot/50)/10)*10;
+ return{r,tot,sk,dom,lv,lo:Math.max(200,est-30),hi:Math.min(800,est+30)};
+}
+const latest=()=>S.attempts.length?report(S.attempts[S.attempts.length-1]):null;
+
+/* ---------- skill status & mastery score ----------
+   10 straight correct from 0 reaches 100: 0→16→30→42→53→63→72→80→87→94→100.
+   A miss costs more the closer you are to 100 (challenge zone at 90+). */
+const BANDS=[0,16,30,42,53,63,72,80,87,94,100];
+const gain=x=>{for(let i=BANDS.length-2;i>=0;i--)if(x>=BANDS[i])return BANDS[i+1]-BANDS[i];return 16};
+const pen=x=>x>=90?14:x>=80?10:x>=60?8:x>=30?6:4;
+const pr=k=>S.prac[k]||(S.prac[k]={score:0,n:0,c:0,streak:0,mastered:false,time:0});
+const mastered=k=>!!(S.prac[k]&&S.prac[k].mastered);
+const msc=k=>(S.prac[k]&&S.prac[k].score)||0;
+const mins=ms=>ms<60000?(ms?"<1 min":"0 min"):Math.round(ms/60000)+" min";
+const ST={need:["Needs work","c-need",0],rev:["Review","c-rev",1],ns:["Not started","c-ns",2],str:["Strong","c-str",3],mas:["Mastered","c-mas",4]};
+function status(k,R){if(mastered(k))return"mas";if(!R)return"ns";const[c,t]=R.sk[k];const p=c/t;return p<.6?"need":p<1?"rev":"str"}
+const chip=s=>`<span class="chip ${ST[s][1]}">${ST[s][0]}</span>`;
+const DW={A:0,M:1,P:2,G:3};
+function plan(R){return SK.map(s=>{const st=status(s.id,R);const p=R?R.sk[s.id][0]/R.sk[s.id][1]:null;return{s,st,p}}).sort((a,b)=>ST[a.st][2]-ST[b.st][2]||(a.p??1)-(b.p??1)||DW[a.s.d]-DW[b.s.d])}
+
+/* ---------- rendering helpers ---------- */
+function qBody(q,name,pick,opts={}){
+ if(q.t==="spr")return`<div class="spr"><label for="${name}">Your answer</label><input id="${name}" data-spr="${name}" autocomplete="off" spellcheck="false" value="${esc(pick??"")}"${opts.lock?" disabled":""}></div>`;
+ return`<div class="ch${q.long?" long":""}">${q.c.map((c,j)=>{let cl="";if(opts.lock){if(j===q.a)cl="right";else if(j===pick)cl="wrong"}return`<label class="${cl}"><input type="radio" name="${name}" value="${j}"${pick===j?" checked":""}${opts.lock?" disabled":""}><span><em>${L[j]}</em>${c}</span></label>`}).join("")}</div>`;
+}
+const ansText=(q,pick)=>pick===undefined||pick===null||pick===""?"blank":q.t==="spr"?esc(pick):L[pick];
+const keyText=q=>q.t==="spr"?fmt(q.a):L[q.a]+" ("+q.c[q.a]+")";
+const REF=`<details class="rs"><summary>Reference sheet</summary><div class="ref"><span>Circle: A = πr², C = 2πr</span><span>Rectangle: A = ℓw</span><span>Triangle: A = ½bh</span><span>c² = a² + b²</span><span>30°-60°-90°: x, x√3, 2x</span><span>45°-45°-90°: s, s, s√2</span><span>Box: V = ℓwh</span><span>Cylinder: V = πr²h</span><span>Sphere: V = (4/3)πr³</span><span>Cone: V = (1/3)πr²h</span><span>Pyramid: V = (1/3)ℓwh</span><span>360° = 2π radians; triangle angles sum to 180°</span></div></details>`;
+const sampleBanner=()=>S.sample?`<div class="banner"><span>You're viewing a sample student's data.</span><button type="button" data-act="clearall">Clear and start fresh</button></div>`:"";
+
+/* ---------- HOME ---------- */
+function home(){
+ const R=latest(),P=plan(R),nx=P.find(x=>x.st!=="mas"&&x.st!=="str");
+ const nm=SK.filter(s=>mastered(s.id)).length;
+ const d=S.draft;
+ const cta=!R?(d?`<a class="btn pri" href="#diagnostic">Resume the diagnostic (${Object.keys(d.ans).length}/50)</a>`:`<a class="btn pri" href="#diagnostic">Take the diagnostic</a>`):nx?`<a class="btn pri" href="#skill-${nx.s.id}">Continue: ${nx.s.name}</a>`:`<a class="btn pri" href="#practice">Review your practice plan</a>`;
+ V.innerHTML=`${sampleBanner()}
+ <section class="hero"><div>
+ <h1>Find your gaps. Learn them. Watch them close.</h1>
+ <p class="lead">A 50-question diagnostic in the style of the Digital SAT pinpoints the skills you're missing. Then each skill gets a short lesson, a worked example and practice, in the order that will raise your score fastest.</p>
+ <div class="acts">${cta}${!S.attempts.length&&!S.sample?`<button type="button" data-act="sample">See it with a sample student</button>`:""}</div>
+ </div></section>
+ <div class="steps">
+ <div class="step"><span class="n">1</span><h3>Diagnose</h3><p>50 questions across all four SAT math domains, easy to hard, with a reference sheet and a question navigator. About 80 minutes.</p><span class="st">${R?`Last score: ${R.tot}/50 · ${R.lo}–${R.hi}`:d?`In progress: ${Object.keys(d.ans).length} of 50 answered`:"Not taken yet"}</span><a class="btn" href="#diagnostic">${R?"Retake":"Start"}</a></div>
+ <div class="step"><span class="n">2</span><h3>Practice</h3><p>Your plan lists the 21 SAT math skills from weakest to strongest. Each one teaches the concept and works an example step by step. Then you practice until your mastery score reaches 100: ten correct in a row gets you there.</p><span class="st">${R?(nx?`Up next: ${nx.s.name}`:"All skills strong or mastered"):"Unlocks a personal plan after the diagnostic"}</span><a class="btn" href="#practice">Open practice</a></div>
+ <div class="step"><span class="n">3</span><h3>Track</h3><p>See your scores over time, mastery for every skill and domain, and a log of your recent work.</p><span class="st">${nm} of 21 skills mastered</span><a class="btn" href="#progress">View progress</a></div>
+ </div>
+ <h2 class="sec">What the SAT math section covers</h2><p class="sub">The diagnostic follows the same mix of domains as the real test.</p>
+ <div class="domgrid">
+ <div><b>Algebra · 17 questions</b>Linear equations, functions, lines, systems and inequalities</div>
+ <div><b>Advanced Math · 17 questions</b>Quadratics, exponentials, functions, equivalent expressions, radicals</div>
+ <div><b>Problem-Solving & Data · 8 questions</b>Rates, percents, statistics, probability and inference</div>
+ <div><b>Geometry & Trig · 8 questions</b>Area and volume, angles, right triangles, circles</div>
+ </div>`;
+}
+
+/* ---------- DIAGNOSTIC ---------- */
+let timer=null,confirmOpen=false;
+function diag(){
+ if(!S.draft){V.innerHTML=`<div class="res">${sampleBanner()}<h1>SAT math diagnostic</h1>
+  <div class="kpis"><div class="kpi"><small>Questions</small><b>50</b><span>36 multiple choice, 14 typed answers</span></div><div class="kpi"><small>Suggested time</small><b>80 min</b><span>A clock shows your elapsed time</span></div><div class="kpi"><small>Calculator</small><b>Allowed</b><span>On every question, as on the SAT</span></div></div>
+  <div class="cols"><div class="box"><h4>Multiple choice</h4>Choose the one best answer.</div><div class="box"><h4>Typed answers</h4>Enter a number. Fractions (7/2) and decimals (3.5) are accepted, and negatives are allowed. No units, % signs or commas.</div><div class="box"><h4>Your work is saved</h4>Leave and come back anytime; your answers stay in this browser until you submit.</div></div>
+  <div class="acts" style="margin-top:22px"><button class="pri" type="button" data-act="start">Start the diagnostic</button>${S.attempts.length?`<a class="btn" href="#results">See your last results</a>`:""}</div></div>`;return}
+ const d=S.draft,i=d.idx,q=DIAG[i];
+ const n=Object.keys(d.ans).length;
+ V.innerHTML=`<div class="dg"><div>
+ <div class="dhead"><h2>Question ${i+1} of 50</h2><span class="clock" id="clock"></span></div>
+ <div class="card"><div class="qh"><b>${i+1}</b>${q.t==="spr"?"<span>Type your answer</span>":""}<label class="flag"><input type="checkbox" data-act="flag"${d.flag[q.id]?" checked":""}> Mark for review</label></div>
+ <div class="qt">${q.q}</div>${qBody(q,"dq",d.ans[q.id])}</div>
+ <div class="dnav"><button type="button" data-act="prev"${i===0?" disabled":""}>Back</button>${i<49?`<button class="pri" type="button" data-act="next">Next</button>`:`<button class="pri" type="button" data-act="review">Review and submit</button>`}</div>
+ ${confirmOpen?`<div class="confirm" id="conf"><p><b>Submit your diagnostic?</b> You've answered ${n} of 50.${50-n?` ${50-n} unanswered question${50-n>1?"s":""} will be marked wrong.`:""}${Object.values(d.flag).filter(Boolean).length?` ${Object.values(d.flag).filter(Boolean).length} marked for review.`:""}</p><div class="acts"><button class="pri" type="button" data-act="submit">Submit</button><button type="button" data-act="cancel">Keep working</button></div></div>`:""}
+ ${REF}
+ </div><aside class="side card"><h3>Questions · ${n} of 50 answered</h3>
+ <div class="ng">${DIAG.map((x,j)=>`<button type="button" data-go="${j}" class="${d.ans[x.id]!==undefined?"a":""}${j===i?" cur":""}${d.flag[x.id]?" f":""}" aria-label="Question ${j+1}">${j+1}</button>`).join("")}</div>
+ <div class="legend"><span><i style="background:var(--co)"></i>Answered</span><span><i style="border:1px solid var(--line)"></i>Unanswered</span><span><i style="background:var(--mid);border-radius:50%"></i>For review</span></div>
+ <button type="button" data-act="review" style="width:100%">Review and submit</button>
+ <button type="button" data-act="quit" style="width:100%;margin-top:8px;border-color:var(--line);color:var(--mut)">Discard this attempt</button>
+ </aside></div>`;
+ tick();clearInterval(timer);timer=setInterval(tick,1000);
+ if(confirmOpen)document.getElementById("conf").scrollIntoView({block:"nearest"});
+}
+function tick(){const c=document.getElementById("clock");if(!c||!S.draft){clearInterval(timer);return}const s=Math.floor((Date.now()-S.draft.start)/1000);c.textContent=`Time ${Math.floor(s/60)}:${String(s%60).padStart(2,"0")} / 80:00`}
+
+/* ---------- RESULTS ---------- */
+function results(){
+ const R=latest();
+ if(!R){V.innerHTML=`<div class="empty"><h2>No results yet</h2><p>Take the diagnostic to see your strengths and weaknesses.</p><a class="btn pri" href="#diagnostic">Take the diagnostic</a></div>`;return}
+ const at=S.attempts[S.attempts.length-1],prev=S.attempts.length>1?report(S.attempts[S.attempts.length-2]):null;
+ const sorted=[...R.dom].sort((a,b)=>b.p-a.p);
+ const[e,m,h]=R.lv;
+ let pat;
+ if(R.tot===50)pat="No misses. Move on to full-length timed practice tests.";
+ else if(e.c<e.t)pat=`You missed ${e.t-e.c} easy question${e.t-e.c>1?"s":""}. Fix those first: they point to gaps in fundamentals or careless slips, and they're the cheapest points on the test.`;
+ else if(m.c/m.t>=.85)pat="Your fundamentals and medium questions are solid; most misses are on the hardest questions. Your next points come from multi-step problems and traps.";
+ else pat="Your easy questions are secure. Most misses are medium-level questions, where one concept or one misread costs the point. Targeted practice on your weakest skills should move your score quickly.";
+ const miss=R.r.filter(x=>!x.ok);
+ const trap=miss.filter(x=>/sign|denominator|instead|data point|wrong group|wrong way|extraneous/i.test(x.err||""));
+ const P=plan(R).filter(x=>x.st==="need"||x.st==="rev");
+ V.innerHTML=`<div class="res">${sampleBanner()}
+ <h1>${R.tot>=42?"Strong overall":R.tot>=30?"Solid base with clear gaps":"Foundations need work"}: ${R.tot} of 50</h1>
+ <p class="note">Diagnostic taken ${dstr(at.date)}${at.dur?` · ${Math.round(at.dur/60000)} minutes`:""}</p>
+ <div class="kpis">
+ <div class="kpi"><small>Raw score</small><b>${R.tot}/50</b><span>${Math.round(R.tot*2)}% correct${prev?` · ${R.tot-prev.tot>=0?"+":""}${R.tot-prev.tot} since last time`:""}</span></div>
+ <div class="kpi"><small>Rough SAT math range</small><b>${R.lo}–${R.hi}</b><span>Estimate, not an official score</span></div>
+ <div class="kpi"><small>Strongest domain</small><b style="font-size:22px">${sorted[0].n}</b><span>${sorted[0].c}/${sorted[0].t} correct</span></div>
+ <div class="kpi"><small>Weakest domain</small><b style="font-size:22px">${sorted[3].n}</b><span>${sorted[3].c}/${sorted[3].t} correct</span></div></div>
+ <div class="acts">${P.length?`<a class="btn pri" href="#skill-${P[0].s.id}">Start with ${P[0].s.name}</a>`:""}<a class="btn" href="#practice">See your full practice plan</a></div>
+ <h3 class="h">By domain</h3>${R.dom.map(d=>`<div class="row"><span>${d.n}</span><div class="tr"><i style="width:${d.p*100}%;background:${col(d.p)}"></i></div><b>${d.c}/${d.t}</b></div>`).join("")}
+ <h3 class="h">By difficulty</h3>${R.lv.map(v=>`<div class="row"><span>${v.v}</span><div class="tr"><i style="width:${v.c/v.t*100}%;background:${col(v.c/v.t)}"></i></div><b>${v.c}/${v.t}</b></div>`).join("")}
+ <h3 class="h">What the pattern says</h3>
+ <div class="cols"><div class="box"><h4>Strengths</h4><ul>${SK.filter(s=>R.sk[s.id][0]===R.sk[s.id][1]).map(s=>`<li>${s.name}</li>`).join("")||"<li>No skill fully correct yet.</li>"}</ul></div>
+ <div class="box"><h4>Weaknesses</h4><ul>${SK.filter(s=>R.sk[s.id][0]/R.sk[s.id][1]<.6).map(s=>`<li>${s.name} (${R.sk[s.id][0]}/${R.sk[s.id][1]})</li>`).join("")||"<li>No skill below 60%.</li>"}</ul></div>
+ <div class="box"><h4>Diagnosis</h4><p style="margin:0">${pat}${trap.length>=3?` A habit also shows up: ${trap.length} misses came from predictable traps, like sign slips, the wrong denominator or answering a different quantity than the one asked. Reread the question before you answer.`:""}</p></div></div>
+ <h3 class="h">Every skill</h3>
+ <table class="sk stack"><thead><tr><th>Skill</th><th>Domain</th><th>Correct</th><th>Status</th><th></th></tr></thead><tbody>
+ ${plan(R).map(x=>`<tr><td>${x.s.name}</td><td>${DOM[x.s.d]}</td><td>${R.sk[x.s.id][0]}/${R.sk[x.s.id][1]}</td><td>${chip(x.st)}</td><td><a href="#skill-${x.s.id}">Practice</a></td></tr>`).join("")}
+ </tbody></table>
+ <h3 class="h">Question map</h3><div class="qmap">${R.r.map(x=>`<span style="background:${x.ok?"var(--ok)":"var(--bad)"}" title="Question ${x.i+1}">${x.i+1}</span>`).join("")}</div>
+ <h3 class="h">Questions you missed (${miss.length})</h3>
+ ${miss.map(x=>`<div class="miss"><div class="meta">Question ${x.i+1} · ${SKM[x.q.k].name} · ${x.q.l}</div><div class="qt">${x.q.q}</div><p><b>Your answer:</b> ${ansText(x.q,x.pick)} · <b>Correct:</b> ${keyText(x.q)}</p><p><b>Likely error:</b> ${esc(x.err)}.</p><p><b>Solution:</b> ${x.q.e}</p><p><a href="#skill-${x.q.k}">Learn ${SKM[x.q.k].name.toLowerCase()} →</a></p></div>`).join("")||"<p>None. Nice work.</p>"}
+ </div>`;
+}
+
+/* ---------- PRACTICE PLAN ---------- */
+function practice(){
+ const R=latest(),P=plan(R);
+ const nx=P.find(x=>x.st!=="mas"&&x.st!=="str");
+ const groups=R?[["need","Needs work","Below 60% on the diagnostic: start here."],["rev","Review","Partly correct on the diagnostic."],["str","Strong","All correct on the diagnostic. Optional review."],["mas","Mastered","Mastery score reached 100."]]:[["ns","All skills","Take the diagnostic for a personal order. Until then, browse any skill."],["mas","Mastered","Mastery score reached 100."]];
+ const card=x=>{const t=R?R.sk[x.s.id]:null,sc=msc(x.s.id);return`<a class="sc" href="#skill-${x.s.id}"><h4>${x.s.name}</h4><div class="m"><span>${DOM[x.s.d]}</span>${t?`<span>Diagnostic ${t[0]}/${t[1]}</span>`:""}<span>Mastery score ${sc}</span></div><div class="bar"><i style="width:${sc}%;background:${sc>=100?"var(--ok)":"var(--co)"}"></i></div></a>`};
+ V.innerHTML=`<div class="plan">${sampleBanner()}<h1>${R?"Your practice plan":"Practice"}</h1>
+ <p class="sub" style="margin-top:8px">${R?`Built from your diagnostic on ${dstr(S.attempts[S.attempts.length-1].date)}. Skills are ordered from weakest to strongest. A skill is mastered when its mastery score reaches 100. Ten correct answers in a row from zero gets you there, and misses cost points.`:"Every skill has a lesson, a worked example, common traps and practice until mastery."}</p>
+ ${!R?`<div class="banner"><span>Take the diagnostic to get a plan built from your results.</span><a class="btn pri" href="#diagnostic">Take the diagnostic</a></div>`:""}
+ ${R&&nx?`<div class="next"><div><small>Up next</small><h2>${nx.s.name}</h2><p>${DOM[nx.s.d]} · you got ${R.sk[nx.s.id][0]} of ${R.sk[nx.s.id][1]} on the diagnostic</p></div><a class="btn" href="#skill-${nx.s.id}">Start lesson</a></div>`:""}
+ ${groups.map(([k,t,sub])=>{const xs=P.filter(x=>x.st===k);return xs.length?`<div class="grp"><h3>${t} ${chip(k)}</h3><p class="sub">${sub}</p><div class="cards">${xs.map(card).join("")}</div></div>`:""}).join("")}
+ </div>`;
+}
+
+/* ---------- SKILL LESSON + PRACTICE TO MASTERY ---------- */
+const PS={};if(/[?&]test/.test(location.search))window.__PS=PS;
+function nextUp(id){const R=latest(),P=plan(R),pos=P.findIndex(x=>x.s.id===id);return P.slice(pos+1).find(x=>x.st!=="mas"&&x.st!=="str")||P.find(x=>x.st!=="mas"&&x.s.id!==id)}
+function lesson(id){
+ const s=SKM[id];if(!s){location.hash="practice";return}
+ const R=latest();
+ PS[id]=PS[id]||{step:1,recent:[],cont:false};
+ const dq=R?R.r.filter(x=>x.q.k===id):[];
+ V.innerHTML=`<div class="les">${sampleBanner()}
+ <div class="crumb"><a href="#practice">← Practice plan</a></div>
+ <h1>${s.name}</h1><p class="dom">${DOM[s.d]} · ${chip(status(id,R))}</p>
+ ${dq.length?`<div class="you"><h4>On your diagnostic: ${dq.filter(x=>x.ok).length} of ${dq.length} correct</h4><ul>${dq.map(x=>`<li>Question ${x.i+1}: ${x.ok?"correct":`<b>missed</b>, likely error: ${esc(x.err).toLowerCase()}`}</li>`).join("")}</ul></div>`:""}
+ <section><h2>The concept</h2><p>${s.intro}</p><ul class="keys">${s.keys.map(k=>`<li>${k}</li>`).join("")}</ul></section>
+ <section><h2>Worked example</h2><div class="ex" id="ex"></div></section>
+ <section><h2>Common traps</h2><ul class="traps">${s.traps.map(t=>`<li>${t}</li>`).join("")}</ul></section>
+ <section id="practice-now"><h2>Practice to mastery</h2><p class="sub">Keep answering until your mastery score reaches 100. Ten correct in a row from zero gets you there. A miss costs points, more of them as you near 100, so you'll need extra correct answers to climb back.</p><div id="mp"></div></section>
+ </div>`;
+ renderEx(id);renderMP(id);
+}
+function renderEx(id){const s=SKM[id],ps=PS[id],el=document.getElementById("ex");if(!el)return;
+ el.innerHTML=`<div class="p">${s.ex.p}</div><ol>${s.ex.steps.slice(0,ps.step).map(t=>`<li>${t}</li>`).join("")}</ol>
+ ${ps.step>=s.ex.steps.length?`<div class="answ">Answer: ${s.ex.a}</div>`:`<div class="ctl"><button type="button" class="pri" data-act="step">Show next step</button><button type="button" data-act="allsteps">Show all steps</button></div>`}`}
+function nextItem(id){const s=SKM[id],ps=PS[id];let it=null;
+ const fixed=s.prac.filter(q=>!ps.recent.includes(q.q));
+ if(fixed.length&&Math.random()<.2)it={...fixed[Math.floor(Math.random()*fixed.length)]};
+ else it=window.genProblem(id,msc(id),ps.recent);
+ if(!it)it={...s.prac[Math.floor(Math.random()*s.prac.length)]};
+ ps.recent=[it.q,...ps.recent].slice(0,12);ps.cur=it;ps.pick=undefined;ps.res=null;ps.shown=Date.now()}
+function renderMP(id){
+ const el=document.getElementById("mp");if(!el)return;
+ const ps=PS[id],p=S.prac[id]||{score:0,n:0,c:0,streak:0,time:0,mastered:false},sc=p.score;
+ const won=p.mastered&&sc>=100&&!ps.cont&&!ps.res;
+ if(!won&&!ps.cur)nextItem(id);
+ const nx=nextUp(id);
+ let body;
+ if(won)body=`<div class="won"><h3>Skill mastered</h3><p>You reached a mastery score of 100${p.mN?` in ${p.mN} questions`:""}. It stays marked as mastered on your progress page.</p><div class="acts">${nx?`<a class="btn pri" href="#skill-${nx.s.id}">Next: ${nx.s.name}</a>`:`<a class="btn pri" href="#progress">See your progress</a>`}<button type="button" data-act="cont">Keep practicing</button></div></div>`;
+ else{const q=ps.cur,r=ps.res;
+  body=`<div class="pq">${q.t==="spr"?'<div class="n">Type your answer</div>':""}<div class="qt">${q.q}</div>${qBody(q,"mq",ps.pick,{lock:!!r})}
+  ${r?(r.ok?`<div class="fb okb"><strong class="ok">Correct!</strong>${r.justMastered?" That's 100: skill mastered.":""}<p class="why">${q.e}</p></div>`
+   :`<div class="fb"><strong class="bad">Sorry, that's incorrect.</strong> You answered ${ansText(q,ps.pick)}. The correct answer is ${keyText(q)}.<p>${q.e}</p></div>`)
+   +`<div class="row2"><button type="button" class="pri" data-act="nextq" id="nextq">${r.justMastered?"Continue":"Next question"}</button></div>`
+  :`<div class="row2"><button type="button" class="pri" data-act="submitq">Submit</button><span class="hint" id="hint"></span></div>`}</div>`}
+ el.innerHTML=`<div class="mast"><div class="mtop"><div class="msv"><small>Mastery score</small><b>${sc}</b>${ps.delta?`<em class="${ps.delta>0?"up":"dn"}">${ps.delta>0?"+":"−"}${Math.abs(ps.delta)}</em>`:""}${sc>=90&&sc<100?`<span class="cz-l">Challenge zone</span>`:""}</div>
+ <div class="mst"><span><b>${p.n}</b> answered</span><span><b>${p.streak}</b> in a row</span><span><b>${mins(p.time)}</b> practicing</span></div></div>
+ <div class="mbar" role="progressbar" aria-label="Mastery score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${sc}"><span class="cz"></span><i style="width:${sc}%"></i></div>
+ <div class="mlab"><span>0</span><span>90</span><span>100</span></div></div>${body}`;
+}
+function dayLog(id){const p=S.prac[id],today=new Date().toDateString();
+ const e=S.log.find(l=>l.k===id&&!l.m&&new Date(l.d).toDateString()===today);
+ const t=c=>`Practiced ${SKM[id].name}: ${c} question${c>1?"s":""}, mastery score ${p.score}`;
+ if(e){e.q=(e.q||0)+1;e.d=Date.now();e.t=t(e.q);S.log=[e,...S.log.filter(x=>x!==e)]}else{S.log.unshift({d:Date.now(),k:id,q:1,t:t(1)});S.log=S.log.slice(0,40)}}
+function submitQ(id){const ps=PS[id],q=ps.cur;
+ if(ps.pick===undefined||ps.pick===""){const h=document.getElementById("hint");if(h)h.textContent="Choose or type an answer first.";return}
+ const r=check(q,ps.pick),p=pr(id),before=p.score;
+ p.n++;p.time=(p.time||0)+Math.min(Date.now()-(ps.shown||Date.now()),180000);
+ if(r.ok){p.c++;p.streak++;p.score=Math.min(100,p.score+gain(p.score))}else{p.streak=0;p.score=Math.max(0,p.score-pen(p.score))}
+ ps.delta=p.score-before;ps.res=r;
+ if(p.score>=100&&!p.mastered){p.mastered=true;p.mAt=Date.now();p.mN=p.n;r.justMastered=true;ps.cont=false;S.log.unshift({d:Date.now(),k:id,m:1,t:`Mastered ${SKM[id].name} in ${p.n} questions`})}
+ else dayLog(id);
+ save();renderMP(id);document.getElementById("nextq")?.focus({preventScroll:true});
+ document.getElementById("mp").scrollIntoView({block:"nearest"});
+}
+
+/* ---------- PROGRESS ---------- */
+function progress(){
+ const R=latest(),P=plan(R);
+ const ps=Object.values(S.prac);
+ const pn=ps.reduce((a,x)=>a+(x.n||0),0),pc=ps.reduce((a,x)=>a+(x.c||0),0),pt=ps.reduce((a,x)=>a+(x.time||0),0);
+ const nm=SK.filter(s=>mastered(s.id)).length;
+ if(!R&&!pn){V.innerHTML=`<div class="prog"><h1>Your progress</h1><div class="empty"><h2>Nothing to track yet</h2><p>Your scores, skill mastery and activity will appear here after you take the diagnostic or practice a skill.</p><div class="acts"><a class="btn pri" href="#diagnostic">Take the diagnostic</a><button type="button" data-act="sample">Load a sample student</button></div></div>${backup()}</div>`;return}
+ const domM=Object.keys(DOM).map(d=>{const ss=SK.filter(s=>s.d===d);const dg=R?R.dom.find(x=>x.d===d):null;return{d,n:DOM[d],m:ss.filter(s=>mastered(s.id)).length,t:ss.length,dg,avg:Math.round(ss.reduce((a,s)=>a+msc(s.id),0)/ss.length)}});
+ V.innerHTML=`<div class="prog">${sampleBanner()}<h1>Your progress</h1>
+ <div class="kpis">
+ <div class="kpi"><small>Latest diagnostic</small><b>${R?R.tot+"/50":"—"}</b><span>${R?`${R.lo}–${R.hi} rough range`:"Not taken yet"}</span></div>
+ <div class="kpi"><small>Skills mastered</small><b>${nm}/21</b><span>Mastery score of 100</span></div>
+ <div class="kpi"><small>Practice questions</small><b>${pn}</b><span>${pn?`${Math.round(pc/pn*100)}% correct`:"None yet"}</span></div>
+ <div class="kpi"><small>Time practicing</small><b>${mins(pt).replace(" min","")}<span style="font-size:18px"> min</span></b><span>${S.attempts.length} diagnostic${S.attempts.length===1?"":"s"} taken</span></div></div>
+ ${S.attempts.length?`<h3 class="h">Diagnostic scores</h3><div class="hist">${S.attempts.map(a=>{const t=report(a).tot;return`<div class="row"><span>${dstr(a.date)}</span><div class="tr"><i style="width:${t*2}%;background:var(--co)"></i></div><b>${t}/50</b></div>`}).join("")}</div>`:""}
+ <h3 class="h">By domain</h3>
+ ${domM.map(x=>`<div class="row"><span>${x.n}</span><div class="tr"><i style="width:${x.avg}%;background:${x.avg>=100?"var(--ok)":"var(--co)"}"></i></div><b>${x.m}/${x.t}</b></div><p class="note" style="margin:-2px 0 8px">${x.m} of ${x.t} skills mastered · average mastery score ${x.avg}${x.dg?` · diagnostic ${x.dg.c}/${x.dg.t}`:""}</p>`).join("")}
+ <h3 class="h">Every skill</h3>
+ <table class="sk stack"><thead><tr><th>Skill</th><th>Domain</th><th>Diagnostic</th><th>Mastery score</th><th>Questions</th><th>Status</th></tr></thead><tbody>
+ ${P.map(x=>{const t=R?R.sk[x.s.id]:null,p=S.prac[x.s.id],sc=msc(x.s.id);return`<tr><td><a href="#skill-${x.s.id}">${x.s.name}</a></td><td>${DOM[x.s.d]}</td><td>${t?`${t[0]}/${t[1]}`:"—"}</td><td style="white-space:nowrap"><span class="mini"><i style="width:${sc}%;background:${sc>=100?"var(--ok)":"var(--co)"}"></i></span>${sc}</td><td>${p?p.n:0}</td><td>${chip(x.st)}</td></tr>`}).join("")}
+ </tbody></table>
+ <h3 class="h">Recent activity</h3>
+ ${S.log.length?`<ul class="log">${S.log.slice(0,12).map(l=>`<li><time>${dstr(l.d)}</time><span>${esc(l.t)}</span></li>`).join("")}</ul>`:`<p class="sub">No activity yet.</p>`}
+ ${backup()}</div>`;
+}
+function backup(){return`<h3 class="h">Save or move your progress</h3><p class="sub">Progress lives in this browser. Copy the code to keep a backup or to continue on another device, then paste it here there.</p>
+ <div class="acts"><button type="button" data-act="copy">Copy progress code</button><button type="button" data-act="restore">Restore from code</button><button type="button" data-act="clearall" style="border-color:var(--bad);color:var(--bad)">Reset all progress</button></div>
+ <textarea id="code" aria-label="Progress code" placeholder="Paste a progress code here, then choose Restore from code" style="margin-top:10px"></textarea><p class="note" id="cmsg"></p>`}
+
+/* ---------- sample student ---------- */
+function wrongPick(q){const ks=Object.keys(q.w||{});if(q.t==="spr")return ks[0]??"0";return ks.length?+ks[0]:(q.a+1)%4}
+function ansWith(miss){const a={};DIAG.forEach(q=>{a[q.id]=miss.includes(q.id)?wrongPick(q):(q.t==="spr"?String(q.a):q.a)});return a}
+function loadSample(){
+ const now=Date.now();
+ const m2=["d41","d17","d34","d18","d33","d29","d50","d16","d31","d45","d44","d48","d13","d49","d26","d40"];
+ const m1=m2.concat(["d43","d42","d36","d24","d22","d47","d30"]);
+ S={sample:true,draft:null,attempts:[{date:now-21*DAY,ans:ansWith(m1),dur:88*60000},{date:now-3*DAY,ans:ansWith(m2),dur:79*60000}],
+ prac:{trig:{score:100,n:13,c:12,streak:6,mastered:true,mAt:now-DAY,mN:13,time:13*68000},circ:{score:100,n:10,c:10,streak:10,mastered:true,mAt:now-DAY+36e5,mN:10,time:10*74000},expo:{score:63,n:9,c:7,streak:3,mastered:false,time:9*81000},data:{score:42,n:5,c:4,streak:3,mastered:false,time:5*60000}},
+ log:[{d:now-36e5,k:"data",q:5,t:"Practiced Data: center, spread and scatterplots: 5 questions, mastery score 42"},{d:now-DAY+36e5,k:"circ",m:1,t:"Mastered Circles in 10 questions"},{d:now-DAY,k:"expo",q:9,t:"Practiced Exponential functions and models: 9 questions, mastery score 63"},{d:now-DAY-36e5,k:"trig",m:1,t:"Mastered Right triangles and trigonometry in 13 questions"},{d:now-3*DAY,t:"Took the diagnostic: 34/50"},{d:now-21*DAY,t:"Took the diagnostic: 27/50"}]};
+ save();
+}
+
+/* ---------- router ---------- */
+function route(){
+ const h=location.hash.slice(1)||"home";
+ const r=h.startsWith("skill-")?"practice":h==="results"?"diagnostic":h;
+ document.querySelectorAll(".nav a").forEach(a=>a.dataset.r===r?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ clearInterval(timer);
+ if(h==="home")home();else if(h==="diagnostic")diag();else if(h==="results")results();else if(h==="practice")practice();else if(h.startsWith("skill-"))lesson(h.slice(6));else if(h==="progress")progress();else home();
+}
+function go(h){if(location.hash==="#"+h)route();else location.hash=h;window.scrollTo(0,0)}
+window.addEventListener("hashchange",()=>{route();window.scrollTo(0,0)});
+
+/* ---------- events ---------- */
+V.addEventListener("change",e=>{
+ const t=e.target,h=location.hash.slice(1);
+ if(h==="diagnostic"&&S.draft){const q=DIAG[S.draft.idx];
+  if(t.name==="dq"){S.draft.ans[q.id]=+t.value;save();refreshNav()}
+  if(t.dataset.act==="flag"){S.draft.flag[q.id]=t.checked;save();refreshNav()}}
+ if(h.startsWith("skill-")&&t.name==="mq"){PS[h.slice(6)].pick=+t.value}
+});
+V.addEventListener("input",e=>{
+ const t=e.target,h=location.hash.slice(1);if(!t.dataset.spr)return;const v=t.value.trim();
+ if(h==="diagnostic"&&S.draft){const q=DIAG[S.draft.idx];if(v==="")delete S.draft.ans[q.id];else S.draft.ans[q.id]=v;save();refreshNav()}
+ if(h.startsWith("skill-")&&t.dataset.spr==="mq"){PS[h.slice(6)].pick=v}
+});
+V.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.spr){const h=location.hash.slice(1);if(h==="diagnostic"&&S.draft&&S.draft.idx<49){S.draft.idx++;save();diag();focusQ()}else if(h.startsWith("skill-")&&PS[h.slice(6)]&&!PS[h.slice(6)].res){e.preventDefault();submitQ(h.slice(6))}}});
+document.addEventListener("keydown",e=>{const h=location.hash.slice(1);if(e.key!=="Enter"||!h.startsWith("skill-"))return;const ps=PS[h.slice(6)];if(!ps)return;
+ if(ps.res&&e.target.tagName!=="BUTTON"&&e.target.tagName!=="A"){e.preventDefault();document.getElementById("nextq")?.click()}
+ else if(!ps.res&&e.target.name==="mq"){e.preventDefault();submitQ(h.slice(6))}});
+function refreshNav(){const d=S.draft;if(!d)return;V.querySelectorAll(".ng button").forEach((b,j)=>{const x=DIAG[j];b.classList.toggle("a",d.ans[x.id]!==undefined);b.classList.toggle("f",!!d.flag[x.id])});const h=V.querySelector(".side h3");if(h)h.textContent=`Questions · ${Object.keys(d.ans).length} of 50 answered`}
+function focusQ(){const el=V.querySelector(".card input");if(el&&el.type!=="checkbox")el.focus({preventScroll:true});V.querySelector(".dhead")?.scrollIntoView({block:"nearest"})}
+V.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ const a=b.dataset.act,h=location.hash.slice(1);
+ if(b.dataset.go!==undefined){S.draft.idx=+b.dataset.go;confirmOpen=false;save();diag();focusQ();return}
+ switch(a){
+  case"start":S.draft={ans:{},flag:{},idx:0,start:Date.now()};confirmOpen=false;save();diag();break;
+  case"next":S.draft.idx++;save();diag();focusQ();break;
+  case"prev":S.draft.idx--;save();diag();focusQ();break;
+  case"review":confirmOpen=true;diag();break;
+  case"cancel":confirmOpen=false;diag();break;
+  case"quit":if(b.dataset.sure){S.draft=null;save();go("home")}else{b.dataset.sure=1;b.textContent="Tap again to discard your answers"}break;
+  case"submit":{const d=S.draft;const at={date:Date.now(),ans:d.ans,dur:Date.now()-d.start};S.attempts.push(at);S.draft=null;confirmOpen=false;
+   logIt(`Took the diagnostic: ${report(at).tot}/50`);save();go("results");break}
+  case"step":PS[h.slice(6)].step++;renderEx(h.slice(6));break;
+  case"allsteps":PS[h.slice(6)].step=99;renderEx(h.slice(6));break;
+  case"submitq":submitQ(h.slice(6));break;
+  case"nextq":{const id=h.slice(6),ps=PS[id];ps.res=null;ps.delta=0;ps.cur=null;renderMP(id);const f=V.querySelector("#mp input:not([disabled])");if(f)f.focus({preventScroll:true});document.getElementById("mp").scrollIntoView({block:"nearest"});break}
+  case"cont":{const id=h.slice(6);PS[id].cont=true;PS[id].cur=null;renderMP(id);break}
+  case"sample":loadSample();route();break;
+  case"clearall":if(b.dataset.sure){S=blank();save();for(const k in PS)delete PS[k];go("home")}else{b.dataset.sure=1;b.textContent=S.sample?"Tap again to clear the sample":"Tap again to erase everything"}break;
+  case"copy":{const code=btoa(unescape(encodeURIComponent(JSON.stringify({...S,draft:S.draft}))));const ta=document.getElementById("code");ta.value=code;ta.select();
+   const m=document.getElementById("cmsg");try{navigator.clipboard.writeText(code).then(()=>m.textContent="Copied. Keep it somewhere safe.",()=>m.textContent="Select the code above and copy it.")}catch(err){m.textContent="Select the code above and copy it."}break}
+  case"restore":{const m=document.getElementById("cmsg");try{const o=JSON.parse(decodeURIComponent(escape(atob(document.getElementById("code").value.trim()))));if(!Array.isArray(o.attempts))throw 0;S={...blank(),...o};save();m.textContent="Progress restored.";route()}catch(err){m.textContent="That code couldn't be read. Check that it was copied completely."}break}
+ }
+});
+route();
+}
+</script>
+</body>
+</html>
